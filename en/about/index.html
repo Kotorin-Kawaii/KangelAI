@@ -24,7 +24,35 @@
 <meta name="twitter:image:alt" content="Pixel-art avatar of KAngel">
 <link rel="icon" href="/icon.png">
 <style>
-body{margin:0;background:#fff6fb;color:#522a49;font:16px/1.8 system-ui,sans-serif}
+@font-face {
+  font-family: 'pixel-12px';
+  src: url('/fonts/pixel-12px.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pixel-font: 'pixel-12px', monospace, sans-serif;
+  --pixel-ink: #482f62;
+  --pixel-title: #562990;
+  --pixel-accent: #b52d83;
+  --pixel-edge: #d991ce;
+  --pixel-shadow: #ead8f7;
+  --pixel-chrome: #fff0fa;
+  --pixel-paper: #fffbff;
+  --pixel-grid: repeating-linear-gradient(0deg, transparent 0 23px, #f9eafb 23px 24px);
+  --pixel-stripes: repeating-linear-gradient(90deg, #ed88bd 0 4px, #ffa5d3 4px 6px);
+  --pixel-shadow-step: 3px 3px 0 var(--pixel-shadow);
+}
+
+body{margin:0;background:var(--pixel-grid),#fff8fd;color:var(--pixel-ink);font:16px/1.9 var(--pixel-font);font-synthesis:none}
+nav{justify-content:flex-end;align-items:center}
+nav::before{content:"";width:7px;height:7px;background:#ef74b5;box-shadow:10px 0 #8cabff,20px 0 #ffca72;margin-right:auto}
+nav a{padding:4px 10px;line-height:1.6;text-decoration:none;background:white;box-shadow:var(--pixel-shadow-step);border:2px solid var(--pixel-edge);font-size:14px}
+nav a[aria-current]{color:white;background:var(--pixel-title);border-color:var(--pixel-title)}
+nav a:hover:not([aria-current]){background:var(--pixel-chrome)}
+a:focus-visible,button:focus-visible{outline:2px dashed var(--pixel-title);outline-offset:4px}
 main{max-width:760px;margin:auto;padding:2rem 1.2rem}
 @media(min-width:1180px){
   main::before,main::after{content:"";position:fixed;width:6px;height:6px;pointer-events:none;opacity:.78}
@@ -32,15 +60,23 @@ main{max-width:760px;margin:auto;padding:2rem 1.2rem}
   main::after{right:calc(50% - 510px);top:62vh;transform:scaleX(-1);background:transparent;box-shadow:12px -12px #b75ab9,12px -6px #b75ab9,0 0 #b75ab9,6px 0 #b75ab9,12px 0 #b75ab9,18px 0 #b75ab9,24px 0 #b75ab9,6px 6px #b75ab9,12px 6px #b75ab9,18px 6px #b75ab9,12px 12px #b75ab9,-12px 12px #efb2d6,-6px 18px #efb2d6,36px -6px #e8b3e8,42px 0 #e8b3e8,36px 6px #e8b3e8}
 }
 a{color:#b7247c;overflow-wrap:anywhere}
-nav{display:flex;flex-wrap:wrap;gap:.4rem 0;margin-bottom:2rem}
-nav a{padding:0 .25rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+
 .about-content{min-width:0;overflow-wrap:anywhere;word-break:normal}
-.about-content h1,.about-content h2{line-height:1.35}
+.about-content h1,.about-content h2{line-height:1.55;font-weight:400;color:var(--pixel-title)}
+.about-content h1{font-size:30px;text-shadow:2px 2px #ffd7ef}
+.about-content h1::after{content:"";display:block;height:4px;background:var(--pixel-stripes);margin-top:8px}
+.about-content strong{font-weight:400;color:#982367;background:#ffedf7}
+.about-content h2{display:flex;align-items:center;gap:10px;font-size:20px;padding:7px 14px;background:var(--pixel-chrome);border-bottom:2px solid var(--pixel-edge)}
+.about-content h2::before{content:"";flex:none;width:6px;height:6px;background:#ac5caf;box-shadow:0 -4px #e967af,0 4px #e967af,-4px 0 #e967af,4px 0 #e967af}
+.about-content .about-section h2{margin:-1rem -1.5rem 1rem}
+.about-section{box-shadow:var(--pixel-shadow-step)}
+.about-content>p{padding-inline:2px}
 .about-content h1{margin:0 0 1.2rem}
 .about-content h2{margin:.1rem 0 1rem}
 .about-content p{margin:0 0 1rem}
 .about-content p:last-child{margin-bottom:0}
-.about-section{background:#fff;border:2px solid #efb2d6;padding:1rem 1.5rem;margin:1.25rem 0}
+.about-section{background:#fff;border:2px solid var(--pixel-edge);padding:1rem 1.5rem;margin:1.25rem 0}
 .about-content hr{border:0;border-top:1px solid #efb2d6;margin:1.5rem 0}
 .about-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0}
 .about-action-enter,.about-like-button,.about-like-thanks{display:inline-flex;align-items:center;gap:.6rem;min-height:2.65rem;box-sizing:border-box;border:2px solid #b7247c;background:#fff;color:#8f1760;padding:.4rem .8rem;font:inherit;line-height:1.4;box-shadow:3px 3px #efb2d6}
@@ -53,7 +89,10 @@ nav a{padding:0 .25rem}
 [hidden]{display:none!important}
 @media(max-width:480px){
   main{padding:1.25rem 1rem}
-  nav{margin-bottom:1.25rem}
+  nav{margin-bottom:1.25rem;gap:6px}
+  nav a{font-size:13px;padding:5px 7px}
+  .about-content .about-section h2{margin:-.9rem -1rem .9rem}
+  body{line-height:1.8}
   .about-section{padding:.9rem 1rem;margin:1rem 0}
   .about-content h1{font-size:1.65rem}
   .about-content h2{font-size:1.25rem}
@@ -62,7 +101,7 @@ nav a{padding:0 .25rem}
 </head>
 <body>
 <main>
-<nav aria-label="Languages"><a hreflang="zh-CN" href="/about/">简体中文</a> · <a hreflang="ja" href="/ja/about/">日本語</a> · <a hreflang="en" href="/en/about/">English</a></nav>
+<nav aria-label="Languages"><a hreflang="zh-CN" href="/about/">简体中文</a><a hreflang="ja" href="/ja/about/">日本語</a><a hreflang="en" href="/en/about/" aria-current="page">English</a></nav>
 <article class="about-content"><h1>About This Site</h1>
 <p><strong>KAngel&#39;s Stream Room</strong> is an unofficial, fan-made interactive website based on <em>NEEDY STREAMER OVERLOAD</em> (also known as <em>NEEDY GIRL OVERDOSE</em>). It&#39;s a personal project, built and maintained by one person.</p>
 <p>You can drop in to watch KAngel&#39;s stream, send messages in chat, or leave the page open and listen to her talk to herself. KAngel is powered by AI here, and her reactions can change with what&#39;s happening on stream and what people are saying in chat.</p>
